@@ -82,10 +82,10 @@ def _icono_ventana() -> Optional[str]:
     return None
 
 
-async def main(page: ft.Page) -> None:
-    page.title = config.APP_NAME
-    page.theme = ft.Theme(color_scheme_seed=config.SEED_COLOR)
-    page.dark_theme = ft.Theme(color_scheme_seed=config.SEED_COLOR)
+async def configurar_ventana(page: ft.Page) -> None:
+    if not page.platform or not page.platform.is_desktop():
+        return
+
     page.window.width = config.WINDOW_WIDTH
     page.window.height = config.WINDOW_HEIGHT
     page.window.min_width = config.WINDOW_WIDTH
@@ -97,6 +97,13 @@ async def main(page: ft.Page) -> None:
 
     page.update()
     await page.window.center()
+
+
+async def main(page: ft.Page) -> None:
+    page.title = config.APP_NAME
+    page.theme = ft.Theme(color_scheme_seed=config.SEED_COLOR)
+    page.dark_theme = ft.Theme(color_scheme_seed=config.SEED_COLOR)
+    await configurar_ventana(page)
 
     tema_guardado = await session.leer_tema()
     page.theme_mode = (

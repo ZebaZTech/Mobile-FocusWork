@@ -2,7 +2,7 @@ import os
 
 import flet as ft
 
-API_BASE_URL = os.getenv("FOCUSWORK_API_URL", "https://focuswork.website/api/v1")
+API_BASE_URL = os.getenv("FOCUSWORK_API_URL", "https://focuswork-fxl1.onrender.com/api/v1")
 TIMEOUT = 10
 
 APP_NAME = "FocusWork"
