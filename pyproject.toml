@@ -1,0 +1,14 @@
+[project]
+name = "focuswork_movil"
+version = "0.1.0"
+description = "Aplicación móvil de Focus Work"
+dependencies = [
+  "flet==1.1.4",
+  "flet-charts==1.1.4",
+  "requests==2.34.2",
+]
+
+[tool.flet]
+product = "FocusWork"
+org = "com.focuswork"
+bundle_id = "com.focuswork.focuswork_movil"
